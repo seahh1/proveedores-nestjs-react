@@ -13,3 +13,4 @@ export * from './dto/validate-otp.dto';
 export * from './dto/messages';
 export * from './constants/queues.constants';
 export * from './constants/message-patterns.constants';
+export * from './common/run-operation';

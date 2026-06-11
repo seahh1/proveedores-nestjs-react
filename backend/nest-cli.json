@@ -58,7 +58,9 @@
       "entryFile": "main",
       "sourceRoot": "apps/token-service/src",
       "compilerOptions": {
-        "tsConfigPath": "apps/token-service/tsconfig.app.json"
+        "tsConfigPath": "apps/token-service/tsconfig.app.json",
+        "assets": ["i18n/**/*"],
+        "watchAssets": true
       }
     },
     "users-service": {
