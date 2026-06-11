@@ -1,8 +1,0 @@
-{
-  "RFC_FISICA_INVALID": "The RFC for an individual must be 13 characters with the correct format",
-  "RFC_MORAL_INVALID": "The RFC for a company must be 12 characters with the correct format",
-  "REPRESENTANTE_LEGAL_NOT_ALLOWED": "An individual must not have a legal representative",
-  "REPRESENTANTE_LEGAL_REQUIRED": "A company must have a legal representative",
-  "NOT_FOUND": "Provider not found",
-  "RFC_ALREADY_EXISTS": "A provider with that RFC already exists"
-}

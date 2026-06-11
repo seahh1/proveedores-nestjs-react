@@ -1,8 +1,0 @@
-{
-  "RFC_FISICA_INVALID": "El RFC de persona física debe tener 13 caracteres con el formato correcto",
-  "RFC_MORAL_INVALID": "El RFC de persona moral debe tener 12 caracteres con el formato correcto",
-  "REPRESENTANTE_LEGAL_NOT_ALLOWED": "Una persona física no debe tener representante legal",
-  "REPRESENTANTE_LEGAL_REQUIRED": "Una persona moral debe tener representante legal",
-  "NOT_FOUND": "Proveedor no encontrado",
-  "RFC_ALREADY_EXISTS": "Ya existe un proveedor registrado con ese RFC"
-}
