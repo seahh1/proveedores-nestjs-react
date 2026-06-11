@@ -1,11 +1,16 @@
 {
   "errors": {
-    "USE_AUTH_OUTSIDE_PROVIDER": "useAuth must be used within an AuthProvider"
+    "USE_AUTH_OUTSIDE_PROVIDER": "useAuth must be used within an AuthProvider",
+    "USE_THEME_OUTSIDE_PROVIDER": "useTheme must be used within a ThemeProvider"
   },
   "welcome": {
     "title": "Provider Management",
     "subtitle": "Manage the creation, edition and lookup of providers",
     "loginButton": "Sign in",
     "providersButton": "View providers"
+  },
+  "theme": {
+    "light": "Light mode",
+    "dark": "Dark mode"
   }
 }

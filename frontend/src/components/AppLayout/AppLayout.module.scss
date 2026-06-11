@@ -7,12 +7,14 @@
   align-items: center;
   justify-content: flex-end;
   gap: 16px;
+  background-color: var(--color-primary-dark);
 }
 
 .username {
-  color: #fff;
+  color: var(--color-white);
 }
 
 .content {
   padding: 24px;
+  background-color: var(--color-bg);
 }

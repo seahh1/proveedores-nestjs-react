@@ -1,11 +1,16 @@
 {
   "errors": {
-    "USE_AUTH_OUTSIDE_PROVIDER": "useAuth debe usarse dentro de AuthProvider"
+    "USE_AUTH_OUTSIDE_PROVIDER": "useAuth debe usarse dentro de AuthProvider",
+    "USE_THEME_OUTSIDE_PROVIDER": "useTheme debe usarse dentro de ThemeProvider"
   },
   "welcome": {
     "title": "Gestión de Proveedores",
     "subtitle": "Administra el alta, edición y consulta de proveedores",
     "loginButton": "Iniciar sesión",
     "providersButton": "Ver proveedores"
+  },
+  "theme": {
+    "light": "Modo claro",
+    "dark": "Modo oscuro"
   }
 }
