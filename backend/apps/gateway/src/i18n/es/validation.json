@@ -1,0 +1,8 @@
+{
+  "IS_NOT_EMPTY": "$property no debe estar vacío",
+  "IS_STRING": "$property debe ser un texto",
+  "IS_EMAIL": "$property debe ser un correo válido",
+  "IS_ENUM": "$property debe ser uno de los siguientes valores: $constraint1",
+  "MIN_LENGTH": "$property debe tener al menos $constraint1 caracteres",
+  "LENGTH": "$property debe tener exactamente $constraint1 caracteres"
+}
