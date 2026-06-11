@@ -1,0 +1,4 @@
+{
+  "OTP_EMAIL_SUBJECT": "Tu código de verificación",
+  "OTP_EMAIL_BODY": "Hola {username}, tu código de verificación es: {code}. Expira en {minutes} minutos."
+}
