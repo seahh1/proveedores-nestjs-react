@@ -1,0 +1,11 @@
+{
+  "errors": {
+    "USE_AUTH_OUTSIDE_PROVIDER": "useAuth debe usarse dentro de AuthProvider"
+  },
+  "welcome": {
+    "title": "Gestión de Proveedores",
+    "subtitle": "Administra el alta, edición y consulta de proveedores",
+    "loginButton": "Iniciar sesión",
+    "providersButton": "Ver proveedores"
+  }
+}

@@ -1,0 +1,15 @@
+.welcomePage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+  gap: 16px;
+  padding: 0 16px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}

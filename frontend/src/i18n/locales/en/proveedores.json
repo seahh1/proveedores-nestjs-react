@@ -1,0 +1,21 @@
+{
+  "dashboardTitle": "Providers panel",
+  "listTitle": "Providers list",
+  "formTitleCreate": "New provider",
+  "formTitleEdit": "Edit provider",
+  "tipoPersona": "Person type",
+  "fisica": "Individual",
+  "moral": "Company",
+  "nombreOrazonSocial": "Name or company name",
+  "rfc": "RFC",
+  "representanteLegal": "Legal representative",
+  "email": "Email",
+  "telefono": "Phone",
+  "actions": "Actions",
+  "edit": "Edit",
+  "delete": "Delete",
+  "create": "New provider",
+  "save": "Save",
+  "cancel": "Cancel",
+  "logout": "Log out"
+}

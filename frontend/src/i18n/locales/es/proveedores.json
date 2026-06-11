@@ -1,0 +1,21 @@
+{
+  "dashboardTitle": "Panel de proveedores",
+  "listTitle": "Listado de proveedores",
+  "formTitleCreate": "Nuevo proveedor",
+  "formTitleEdit": "Editar proveedor",
+  "tipoPersona": "Tipo de persona",
+  "fisica": "Persona física",
+  "moral": "Persona moral",
+  "nombreOrazonSocial": "Nombre o razón social",
+  "rfc": "RFC",
+  "representanteLegal": "Representante legal",
+  "email": "Correo electrónico",
+  "telefono": "Teléfono",
+  "actions": "Acciones",
+  "edit": "Editar",
+  "delete": "Eliminar",
+  "create": "Nuevo proveedor",
+  "save": "Guardar",
+  "cancel": "Cancelar",
+  "logout": "Cerrar sesión"
+}
