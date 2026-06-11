@@ -17,6 +17,8 @@ export interface VerifyOtpPayload {
 
 export interface VerifyOtpResponse {
   access_token: string;
+  refresh_token: string;
+  refresh_token_expires: string;
 }
 
 export function login(payload: LoginPayload) {
@@ -25,4 +27,8 @@ export function login(payload: LoginPayload) {
 
 export function verifyOtp(payload: VerifyOtpPayload) {
   return http.post<VerifyOtpResponse>('/auth/verify-otp', payload).then((res) => res.data);
+}
+
+export function logout() {
+  return http.post<void>('/auth/logout');
 }

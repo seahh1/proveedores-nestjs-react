@@ -1,4 +1,5 @@
 .welcomePage {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -7,9 +8,48 @@
   text-align: center;
   gap: 16px;
   padding: 0 16px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
 .actions {
   display: flex;
   gap: 12px;
+}
+
+.themeToggleWrapper {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.loginPanel {
+  width: 360px;
+  max-width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.loginPanelOpen {
+  max-height: 480px;
+  opacity: 1;
+}
+
+.loginCard {
+  margin-top: 16px;
+  text-align: left;
+  background-color: var(--color-surface);
+}
+
+.loginForm {
+  display: flex;
+  flex-direction: column;
+}
+
+.loginAlert {
+  margin-bottom: 16px;
 }
