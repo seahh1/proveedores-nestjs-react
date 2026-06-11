@@ -9,9 +9,13 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.use(helmet());
-  app.enableCors({
-    origin: 'http://localhost:5174',
-  });
+
+  const corsOrigin = process.env.CORS_ORIGIN;
+  if (corsOrigin) {
+    app.enableCors({ origin: corsOrigin.split(',').map((origin) => origin.trim()) });
+  } else {
+    app.enableCors({ origin: /^http:\/\/localhost:\d+$/ });
+  }
   app.setGlobalPrefix('v1');
   app.useGlobalPipes(
     new I18nValidationPipe({
