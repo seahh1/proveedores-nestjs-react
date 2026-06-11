@@ -27,6 +27,12 @@ export class User {
   @Column({ default: 0 })
   otpAttempts: number;
 
+  @Column({ type: 'varchar', nullable: true })
+  refreshTokenHash: string | null;
+
+  @Column({ type: 'timestamptz', nullable: true })
+  refreshTokenExpiresAt: Date | null;
+
   @CreateDateColumn()
   createdAt: Date;
 

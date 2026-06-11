@@ -40,4 +40,37 @@ export class UsersService {
   async save(user: User): Promise<User> {
     return this.usersRepository.save(user);
   }
+
+  async storeRefreshToken(userId: string, refreshToken: string, expiresAt: Date): Promise<void> {
+    const user = await this.findById(userId);
+    user.refreshTokenHash = await bcrypt.hash(refreshToken, 10);
+    user.refreshTokenExpiresAt = expiresAt;
+    await this.usersRepository.save(user);
+  }
+
+  async validateRefreshToken(userId: string, refreshToken: string): Promise<User> {
+    const user = await this.findById(userId);
+
+    if (!user.refreshTokenHash || !user.refreshTokenExpiresAt) {
+      throw new UnauthorizedException(this.i18n.t('auth.INVALID_REFRESH_TOKEN'));
+    }
+
+    if (user.refreshTokenExpiresAt.getTime() < Date.now()) {
+      throw new UnauthorizedException(this.i18n.t('auth.INVALID_REFRESH_TOKEN'));
+    }
+
+    const isValid = await bcrypt.compare(refreshToken, user.refreshTokenHash);
+    if (!isValid) {
+      throw new UnauthorizedException(this.i18n.t('auth.INVALID_REFRESH_TOKEN'));
+    }
+
+    return user;
+  }
+
+  async revokeRefreshToken(userId: string): Promise<void> {
+    const user = await this.findById(userId);
+    user.refreshTokenHash = null;
+    user.refreshTokenExpiresAt = null;
+    await this.usersRepository.save(user);
+  }
 }

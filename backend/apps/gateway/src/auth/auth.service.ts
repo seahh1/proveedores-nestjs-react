@@ -1,4 +1,5 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
 import { ClientProxy } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
 import { I18nService } from 'nestjs-i18n';
@@ -6,6 +7,7 @@ import {
   LoginDto,
   NotificationChannel,
   NotificationsPatterns,
+  RefreshTokenDto,
   ServiceResult,
   TokenPatterns,
   UsersPatterns,
@@ -33,6 +35,7 @@ export class AuthService {
     @Inject(USERS_SERVICE_CLIENT) private readonly usersClient: ClientProxy,
     @Inject(TOKEN_SERVICE_CLIENT) private readonly tokenClient: ClientProxy,
     @Inject(NOTIFICATIONS_SERVICE_CLIENT) private readonly notificationsClient: ClientProxy,
+    private readonly jwtService: JwtService,
     private readonly i18n: I18nService,
   ) {}
 
@@ -68,7 +71,52 @@ export class AuthService {
     const tokenResult = await firstValueFrom<ServiceResult<IssueTokenResult>>(
       this.tokenClient.send(TokenPatterns.ISSUE, tokenPayload),
     );
+    const tokens = unwrapResult(tokenResult);
 
-    return unwrapResult(tokenResult);
+    await this.storeRefreshToken(user.id, tokens);
+
+    return tokens;
+  }
+
+  async refresh(dto: RefreshTokenDto): Promise<IssueTokenResult> {
+    const decoded = this.jwtService.decode<TokenPayload>(dto.refreshToken);
+    if (!decoded?.sub) {
+      throw new UnauthorizedException(this.i18n.t('auth.INVALID_REFRESH_TOKEN'));
+    }
+
+    const validateResult = await firstValueFrom<ServiceResult<ValidatedUser>>(
+      this.usersClient.send(UsersPatterns.VALIDATE_REFRESH_TOKEN, {
+        userId: decoded.sub,
+        refreshToken: dto.refreshToken,
+      }),
+    );
+    const user = unwrapResult(validateResult);
+
+    const tokenResult = await firstValueFrom<ServiceResult<IssueTokenResult>>(
+      this.tokenClient.send(TokenPatterns.REFRESH, { refreshToken: dto.refreshToken }),
+    );
+    const tokens = unwrapResult(tokenResult);
+
+    await this.storeRefreshToken(user.id, tokens);
+
+    return tokens;
+  }
+
+  async logout(userId: string): Promise<void> {
+    const result = await firstValueFrom<ServiceResult<void>>(
+      this.usersClient.send(UsersPatterns.REVOKE_REFRESH_TOKEN, { userId }),
+    );
+    unwrapResult(result);
+  }
+
+  private async storeRefreshToken(userId: string, tokens: IssueTokenResult): Promise<void> {
+    const result = await firstValueFrom<ServiceResult<void>>(
+      this.usersClient.send(UsersPatterns.STORE_REFRESH_TOKEN, {
+        userId,
+        refreshToken: tokens.refresh_token,
+        expiresAt: tokens.refresh_token_expires,
+      }),
+    );
+    unwrapResult(result);
   }
 }

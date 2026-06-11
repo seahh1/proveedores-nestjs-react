@@ -9,6 +9,23 @@ export interface TokenPayload {
 
 export interface IssueTokenResult {
   access_token: string;
+  refresh_token: string;
+  refresh_token_expires: string;
+}
+
+export interface RefreshTokenPayload {
+  refreshToken: string;
+}
+
+export interface StoreRefreshTokenPayload {
+  userId: string;
+  refreshToken: string;
+  expiresAt: string;
+}
+
+export interface ValidateRefreshTokenPayload {
+  userId: string;
+  refreshToken: string;
 }
 
 export interface ValidateCredentialsPayload {

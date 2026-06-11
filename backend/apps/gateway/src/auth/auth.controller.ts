@@ -1,10 +1,15 @@
-import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import { Body, Controller, HttpCode, HttpStatus, Post, Req, UseGuards } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import { LoginDto, ValidateOtpDto } from '@app/shared';
+import { JwtAuthGuard, LoginDto, RefreshTokenDto, ValidateOtpDto } from '@app/shared';
 import type { IssueTokenResult } from '@app/shared';
+import type { Request } from 'express';
 
 import { AuthService } from './auth.service';
 import { LoginResponseDto } from './dto/login-response.dto';
+
+interface AuthenticatedRequest extends Request {
+  user: { userId: string; username: string; role: string };
+}
 
 @Controller('auth')
 export class AuthController {
@@ -22,5 +27,19 @@ export class AuthController {
   @Throttle({ default: { limit: 5, ttl: 60000 } })
   async verifyOtp(@Body() dto: ValidateOtpDto): Promise<IssueTokenResult> {
     return this.authService.verifyOtp(dto);
+  }
+
+  @Post('refresh')
+  @HttpCode(HttpStatus.OK)
+  @Throttle({ default: { limit: 10, ttl: 60000 } })
+  async refresh(@Body() dto: RefreshTokenDto): Promise<IssueTokenResult> {
+    return this.authService.refresh(dto);
+  }
+
+  @Post('logout')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(JwtAuthGuard)
+  async logout(@Req() req: AuthenticatedRequest): Promise<void> {
+    return this.authService.logout(req.user.userId);
   }
 }
