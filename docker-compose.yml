@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: provedores-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: provedores
+    ports:
+      - "5432:5432"
+    volumes:
+      - provedores-db-data:/var/lib/postgresql/data
+
+volumes:
+  provedores-db-data:
