@@ -11,6 +11,108 @@ services:
       - "5432:5432"
     volumes:
       - provedores-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: provedores-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: provedores
+      RABBITMQ_DEFAULT_PASS: provedores123
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  token-service:
+    build: ./backend
+    container_name: provedores-token-service
+    restart: unless-stopped
+    command: ["node", "dist/apps/token-service/main.js"]
+    env_file:
+      - ./backend/.env
+    environment:
+      RABBITMQ_URL: amqp://provedores:provedores123@rabbitmq:5672
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  users-service:
+    build: ./backend
+    container_name: provedores-users-service
+    restart: unless-stopped
+    command: ["node", "dist/apps/users-service/main.js"]
+    env_file:
+      - ./backend/.env
+    environment:
+      RABBITMQ_URL: amqp://provedores:provedores123@rabbitmq:5672
+      DB_HOST: db
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+
+  proveedores-service:
+    build: ./backend
+    container_name: provedores-proveedores-service
+    restart: unless-stopped
+    command: ["node", "dist/apps/proveedores-service/main.js"]
+    env_file:
+      - ./backend/.env
+    environment:
+      RABBITMQ_URL: amqp://provedores:provedores123@rabbitmq:5672
+      DB_HOST: db
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+
+  notifications-service:
+    build: ./backend
+    container_name: provedores-notifications-service
+    restart: unless-stopped
+    command: ["node", "dist/apps/notifications-service/main.js"]
+    env_file:
+      - ./backend/.env
+    environment:
+      RABBITMQ_URL: amqp://provedores:provedores123@rabbitmq:5672
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  gateway:
+    build: ./backend
+    container_name: provedores-gateway
+    restart: unless-stopped
+    command: ["node", "dist/apps/gateway/main.js"]
+    env_file:
+      - ./backend/.env
+    environment:
+      RABBITMQ_URL: amqp://provedores:provedores123@rabbitmq:5672
+    ports:
+      - "3000:3000"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      token-service:
+        condition: service_started
+      users-service:
+        condition: service_started
+      proveedores-service:
+        condition: service_started
+      notifications-service:
+        condition: service_started
 
 volumes:
   provedores-db-data:
