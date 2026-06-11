@@ -17,5 +17,11 @@
   "create": "Nuevo proveedor",
   "save": "Guardar",
   "cancel": "Cancelar",
-  "logout": "Cerrar sesión"
+  "logout": "Cerrar sesión",
+  "loadError": "No se pudo cargar el listado de proveedores",
+  "createSuccess": "Proveedor creado correctamente",
+  "updateSuccess": "Proveedor actualizado correctamente",
+  "deleteSuccess": "Proveedor eliminado correctamente",
+  "saveError": "No se pudo guardar el proveedor",
+  "deleteError": "No se pudo eliminar el proveedor"
 }

@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Table, Button, Modal, Popconfirm, Typography, Form } from 'antd';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { Table, Button, Modal, Popconfirm, Typography, Form, message } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
+import { useEffect, useState } from 'react';
 import {
   getProveedores,
   createProveedor,
@@ -19,28 +20,53 @@ const { Title } = Typography;
 export function Proveedores() {
   const { t } = useTranslation('proveedores');
   const auth = useAuth();
+  const queryClient = useQueryClient();
   const [form] = Form.useForm<ProveedorFormValues>();
 
-  const [proveedores, setProveedores] = useState<Proveedor[]>([]);
-  const [loading, setLoading] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
 
   const isAdmin = auth.user?.role === UserRole.ADMIN;
 
-  async function loadProveedores() {
-    setLoading(true);
-    try {
-      const data = await getProveedores();
-      setProveedores(data);
-    } finally {
-      setLoading(false);
-    }
-  }
+  const proveedoresQuery = useQuery({
+    queryKey: ['proveedores'],
+    queryFn: getProveedores,
+  });
 
-  useEffect(() => {
-    loadProveedores();
-  }, []);
+  const createMutation = useMutation({
+    mutationFn: createProveedor,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['proveedores'] });
+      message.success(t('createSuccess'));
+      setModalOpen(false);
+    },
+    onError: () => {
+      message.error(t('saveError'));
+    },
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: ({ id, data }: { id: string; data: Partial<ProveedorFormValues> }) => updateProveedor(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['proveedores'] });
+      message.success(t('updateSuccess'));
+      setModalOpen(false);
+    },
+    onError: () => {
+      message.error(t('saveError'));
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: deleteProveedor,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['proveedores'] });
+      message.success(t('deleteSuccess'));
+    },
+    onError: () => {
+      message.error(t('deleteError'));
+    },
+  });
 
   function openCreateModal() {
     setEditingId(null);
@@ -54,20 +80,23 @@ export function Proveedores() {
     setModalOpen(true);
   }
 
-  async function onFormFinish(values: ProveedorFormValues) {
+  function onFormFinish(values: ProveedorFormValues) {
     if (editingId) {
-      await updateProveedor(editingId, values);
+      updateMutation.mutate({ id: editingId, data: values });
     } else {
-      await createProveedor(values);
+      createMutation.mutate(values);
     }
-    setModalOpen(false);
-    await loadProveedores();
   }
 
-  async function onDelete(id: string) {
-    await deleteProveedor(id);
-    await loadProveedores();
+  function onDelete(id: string) {
+    deleteMutation.mutate(id);
   }
+
+  useEffect(() => {
+    if (proveedoresQuery.isError) {
+      message.error(t('loadError'));
+    }
+  }, [proveedoresQuery.isError, t]);
 
   const columns: ColumnsType<Proveedor> = [
     { title: t('nombreOrazonSocial'), dataIndex: 'nombreOrazonSocial' },
@@ -121,8 +150,8 @@ export function Proveedores() {
       </div>
       <Table
         rowKey="id"
-        loading={loading}
-        dataSource={proveedores}
+        loading={proveedoresQuery.isLoading}
+        dataSource={proveedoresQuery.data}
         columns={columns}
         pagination={false}
       />
@@ -133,6 +162,7 @@ export function Proveedores() {
         onOk={() => form.submit()}
         okText={t('save')}
         cancelText={t('cancel')}
+        confirmLoading={createMutation.isPending || updateMutation.isPending}
       >
         <ProveedorForm form={form} onFinish={onFormFinish} />
       </Modal>

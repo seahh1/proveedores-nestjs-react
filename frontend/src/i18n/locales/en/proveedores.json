@@ -17,5 +17,11 @@
   "create": "New provider",
   "save": "Save",
   "cancel": "Cancel",
-  "logout": "Log out"
+  "logout": "Log out",
+  "loadError": "Could not load the providers list",
+  "createSuccess": "Provider created successfully",
+  "updateSuccess": "Provider updated successfully",
+  "deleteSuccess": "Provider deleted successfully",
+  "saveError": "Could not save the provider",
+  "deleteError": "Could not delete the provider"
 }
