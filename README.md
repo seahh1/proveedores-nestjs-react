@@ -173,11 +173,6 @@ Dónde generar la "contraseña de aplicación" según tu proveedor:
 Por defecto el proyecto está configurado para correr en `localhost`, pero
 tanto el gateway como el frontend leen una variable de entorno para saber si
 deben usar otra URL (por ejemplo, al desplegarlos en un servidor real / GCP).
-| `SEED_EJECUTIVO_USERNAME` / `SEED_EJECUTIVO_PASSWORD` / `SEED_EJECUTIVO_EMAIL` | Lo mismo, pero para el usuario con rol Ejecutivo. |
-
-### SMTP (envío del correo con el OTP)
-
-Solo importan si **no** vas a usar `OTP_MASTER_CODE` y quieres que el código
 **No hay que tocar nada para correrlo en local** — estas variables solo se
 configuran al desplegar.
 
